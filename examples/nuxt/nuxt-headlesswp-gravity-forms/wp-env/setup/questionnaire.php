@@ -87,11 +87,11 @@ $form = array(
 			'id'         => 6,
 			'type'       => 'time',
 			'label'      => 'Preferred contact time',
-			'timeFormat' => '12',
+			// 24-hour to match the HH:MM value from the app's <input type="time">.
+			'timeFormat' => '24',
 			'inputs'     => array(
 				array( 'id' => '6.1', 'label' => 'HH' ),
 				array( 'id' => '6.2', 'label' => 'MM' ),
-				array( 'id' => '6.3', 'label' => 'AM/PM' ),
 			),
 		),
 		array(
