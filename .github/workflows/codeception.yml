@@ -47,15 +47,9 @@ jobs:
       - name: Get changed plugin directory
         id: plugin
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
-            bash .github/scripts/get_plugin_slug.sh \
-              ${{ github.event.before }} \
-              ${{ github.sha }}
-          else
-            bash .github/scripts/get_plugin_slug.sh \
-              ${{ github.event.pull_request.base.sha }} \
-              ${{ github.event.pull_request.head.sha }}
-          fi
+          bash .github/scripts/get_plugin_slug.sh \
+            "${{ github.event.pull_request.base.sha || github.event.before }}" \
+            "${{ github.event.pull_request.head.sha || github.sha }}"
 
       - name: Detect changed plugins with test config
         id: detect
