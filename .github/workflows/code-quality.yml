@@ -13,9 +13,23 @@ on:
       - main
     paths:
       - 'plugins/*/**.php'
+      - 'plugins/*/composer.json'
+      - 'plugins/*/composer.lock'
+      - 'plugins/*/phpcs.xml'
+      - 'plugins/*/phpcs/**'
+      - 'plugins/*/phpstan.neon.dist'
+      - 'plugins/*/phpstan/**'
+      - 'plugins/*/psalm.xml'
   pull_request:
     paths:
       - 'plugins/*/**.php'
+      - 'plugins/*/composer.json'
+      - 'plugins/*/composer.lock'
+      - 'plugins/*/phpcs.xml'
+      - 'plugins/*/phpcs/**'
+      - 'plugins/*/phpstan.neon.dist'
+      - 'plugins/*/phpstan/**'
+      - 'plugins/*/psalm.xml'
 
 jobs:
   detect-plugins:
