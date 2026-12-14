@@ -1,18 +1,25 @@
 name: "Lint Pull Request"
 
 on:
-  pull_request_target:
+  # Not pull_request_target: GitHub blocks it in public repositories, and the title check needs only a read-only token.
+  pull_request:
     types:
       - opened
       - edited
       - synchronize
+      - reopened
+
+permissions: {}
 
 jobs:
   main:
     name: Validate Pull Request Title
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
     steps:
-      - uses: amannn/action-semantic-pull-request@v5
+      - uses: amannn/action-semantic-pull-request@0723387faaf9b38adef4775cd42cfd5155ed6017 # v5.5.3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
