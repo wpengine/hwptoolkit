@@ -13,9 +13,23 @@ on:
       - main
     paths:
       - 'plugins/*/**.php'
+      - 'plugins/*/composer.json'
+      - 'plugins/*/composer.lock'
+      - 'plugins/*/phpcs.xml'
+      - 'plugins/*/phpcs/**'
+      - 'plugins/*/phpstan.neon.dist'
+      - 'plugins/*/phpstan/**'
+      - 'plugins/*/psalm.xml'
   pull_request:
     paths:
       - 'plugins/*/**.php'
+      - 'plugins/*/composer.json'
+      - 'plugins/*/composer.lock'
+      - 'plugins/*/phpcs.xml'
+      - 'plugins/*/phpcs/**'
+      - 'plugins/*/phpstan.neon.dist'
+      - 'plugins/*/phpstan/**'
+      - 'plugins/*/psalm.xml'
 
 jobs:
   detect-plugins:
@@ -47,35 +61,34 @@ jobs:
 
       - name: Detect changed plugins with quality config
         id: detect-plugin-slug
+        env:
+          PLUGINS: ${{ steps.plugin.outputs.plugins }}
         run: |
-          if [ -z "${{ steps.plugin.outputs.slug }}" ]; then
-            echo "No plugin slug detected"
-            echo "plugins=[]" >> $GITHUB_OUTPUT
-            echo "has-plugins=false" >> $GITHUB_OUTPUT
-            exit 0
-          fi
-
-          PLUGIN="${{ steps.plugin.outputs.slug }}"
-
-          if [ -f "plugins/$PLUGIN/phpcs.xml" ]; then
-            echo "plugins=[\"$PLUGIN\"]" >> $GITHUB_OUTPUT
-            echo "has-plugins=true" >> $GITHUB_OUTPUT
-            echo "✅ Found phpcs.xml for plugin: $PLUGIN"
+          # Check every changed plugin that has a phpcs.xml, not just the first one.
+          WITH_CONFIG="[]"
+          for plugin in $(echo "${PLUGINS:-[]}" | jq -r '.[]'); do
+            if [ -f "plugins/$plugin/phpcs.xml" ]; then
+              echo "✅ Found phpcs.xml for plugin: $plugin"
+              WITH_CONFIG=$(echo "$WITH_CONFIG" | jq -c --arg p "$plugin" '. + [$p]')
+            else
+              echo "ℹ️ No phpcs.xml found for plugin: $plugin, skipping quality checks"
+            fi
+          done
+          echo "plugins=$WITH_CONFIG" >> "$GITHUB_OUTPUT"
+          if [ "$WITH_CONFIG" = "[]" ]; then
+            echo "has-plugins=false" >> "$GITHUB_OUTPUT"
           else
-            echo "plugins=[]" >> $GITHUB_OUTPUT
-            echo "has-plugins=false" >> $GITHUB_OUTPUT
-            echo "ℹ️ No phpcs.xml found for plugin: $PLUGIN, skipping quality checks"
+            echo "has-plugins=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Detect PHP version from composer.json
         id: detect-php-version
         run: |
-          PLUGIN="${{ steps.plugin.outputs.slug }}"
           # Use PHP 8.2 for code quality checks - PHPStan/Psalm can analyze older PHP code
           # while running on newer PHP. This is required because wordpress-stubs v6.8+
           # contain PHP 8+ syntax that cannot be parsed by PHP 7.4.
           PHP_VERSION="8.2"
           echo "Using PHP $PHP_VERSION for code quality checks"
-          echo "php-version=$PHP_VERSION" >> $GITHUB_OUTPUT
+          echo "php-version=$PHP_VERSION" >> "$GITHUB_OUTPUT"
   quality-checks:
     needs: detect-plugins
     if: needs.detect-plugins.outputs.has-plugins == 'true'

@@ -21,6 +21,9 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # psalm-plugin-wordpress 3.1 breaks on Psalm 6.21+, and 3.2+ needs Psalm 7.
+      - dependency-name: "vimeo/psalm"
+        versions: [">= 6.21"]
     commit-message:
       prefix: "deps"
       prefix-development: "chore(deps-dev)"
