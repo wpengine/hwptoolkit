@@ -17,7 +17,9 @@ fi
 
 if [ -z "$CHANGED_FILES" ]; then
   echo "No plugin files changed"
-  exit 1
+  echo "plugins=[]" >> "$GITHUB_OUTPUT"
+  echo "has-plugins=false" >> "$GITHUB_OUTPUT"
+  exit 0
 fi
 
 # Extract plugin names from both old and new paths
@@ -66,7 +68,7 @@ fi
 
 if [ -z "$PLUGIN_SLUG" ]; then
   echo "No valid plugin directory found"
-  exit 1
+  exit 0
 fi
 
 echo "slug=$PLUGIN_SLUG" >> "$GITHUB_OUTPUT"
