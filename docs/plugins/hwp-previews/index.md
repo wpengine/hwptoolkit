@@ -84,6 +84,7 @@ hwp-previews/
 │   ├── Hooks/                  # WordPress hooks and filters
 │   ├── Integration/            # Framework integrations (Faust.js)
 │   ├── Preview/                # Preview URL resolver, parameters, and services
+│   ├── Updates/                # Client for the WP Engine plugin updates API
 │   ├── Plugin.php              # Main plugin class (entry point)
 │   └── Autoloader.php          # PSR-4 autoloader
 ├── examples/                   # Example front-end integrations
@@ -118,6 +119,14 @@ To implement previews from scratch, refer to your framework's documentation:
 ## Using With Faust.js
 
 HWP Previews automatically integrates with [Faust.js](https://faustjs.org/) when both plugins are active. See the [Integrate with Faust.js](how-to/integrate-with-faust/index.md) guide for details.
+
+## Updates
+
+The plugin checks the WP Engine plugin updates API for new versions, so new releases show up on the Plugins and Updates screens in wp-admin like any other plugin update, and you can turn on auto-updates for it. The plugin's `Update URI` header points at the updates API, so WordPress.org is never used for this plugin.
+
+The check runs when WordPress checks for plugin updates. It requests `https://wpe-plugin-updates.wpengine.com/hwp-previews/info.json` and caches the response for five hours. If the API can't be reached, nothing changes and WordPress tries again on its next update check.
+
+If you manage the plugin with Composer, keep updating it with Composer so `composer.lock` stays in sync. wp-admin will still show available updates.
 
 ## Uninstallation
 

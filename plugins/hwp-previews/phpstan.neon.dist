@@ -25,7 +25,7 @@ parameters:
     # Configuration
     level: 8
     phpVersion:
-          min: 70400
+          min: 80200
           max: 80400
     paths:
         - hwp-previews.php

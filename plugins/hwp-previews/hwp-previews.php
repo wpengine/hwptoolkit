@@ -6,7 +6,7 @@
  * Description: Headless Previews solution as a WordPress plugin with extensive configurability.
  * Author: WPEngine Headless OSS Team
  * Author URI: https://github.com/wpengine
- * Update URI: https://github.com/wpengine/hwptoolkit
+ * Update URI: https://wpe-plugin-updates.wpengine.com/
  * Version: 1.0.3
  * Text Domain: hwp-previews
  * Domain Path: /languages
@@ -22,6 +22,7 @@ declare(strict_types=1);
 
 use HWP\Previews\Autoloader;
 use HWP\Previews\Plugin;
+use HWP\Previews\Updates\Plugin_Updater;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -128,6 +129,23 @@ if ( ! function_exists( 'hwp_previews_plugin_admin_notice' ) ) {
 		);
 	}
 }
+
+if ( ! function_exists( 'hwp_previews_check_for_updates' ) ) {
+	/**
+	 * Check the WP Engine plugin updates API for new versions of this plugin.
+	 */
+	function hwp_previews_check_for_updates(): void {
+		// The slug must match the key in https://wpe-plugin-updates.wpengine.com/plugins.json.
+		Plugin_Updater::check_for_updates( 'hwp-previews', plugin_basename( __FILE__ ) );
+	}
+}
+
+// Priority 5 so the filters are in place before core's _maybe_update_plugins() runs on admin_init.
+add_action( 'admin_init', 'hwp_previews_check_for_updates', 5, 0 );
+// Also register before core's cron update check and auto-updater, which run without admin_init.
+/** @psalm-suppress HookNotFound */
+add_action( 'wp_update_plugins', 'hwp_previews_check_for_updates', 5, 0 );
+add_action( 'wp_maybe_auto_update', 'hwp_previews_check_for_updates', 5, 0 );
 
 /**
  * Load plugin text domain.
