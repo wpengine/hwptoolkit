@@ -26,12 +26,12 @@ fi
 # Extract plugin names from both old and new paths
 PLUGINS=()
 for file in $CHANGED_FILES; do
-  plugin=$(echo $file | cut -d/ -f2)
+  plugin=$(echo "$file" | cut -d/ -f2)
   PLUGINS+=("$plugin")
 done
 
 # Get unique plugin names
-UNIQUE_PLUGINS=($(printf '%s\n' "${PLUGINS[@]}" | sort -u))
+read -r -a UNIQUE_PLUGINS <<< "$(printf '%s\n' "${PLUGINS[@]}" | sort -u | tr '\n' ' ')"
 
 # Find all valid plugins that have changes
 VALID_PLUGINS=()
@@ -48,7 +48,7 @@ if [ ${#VALID_PLUGINS[@]} -gt 0 ]; then
   # Simple, reliable JSON array generation
   PLUGINS_JSON="["
   for i in "${!VALID_PLUGINS[@]}"; do
-    if [ $i -eq 0 ]; then
+    if [ "$i" -eq 0 ]; then
       PLUGINS_JSON="$PLUGINS_JSON\"${VALID_PLUGINS[i]}\""
     else
       PLUGINS_JSON="$PLUGINS_JSON,\"${VALID_PLUGINS[i]}\""
