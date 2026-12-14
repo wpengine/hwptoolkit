@@ -8,12 +8,13 @@ HEAD_SHA="$2"
 # The checkout's blobless history covers this diff, and --no-renames stops git from
 # fetching blobs to detect renames.
 
-# Get changed files in plugins subdirectories
-if [ "$BASE_SHA" = "main" ]; then
-  CHANGED_FILES=$(git diff --no-renames --name-only HEAD~1 HEAD | grep '^plugins/[^/]\+/' || true)
-else
-  CHANGED_FILES=$(git diff --no-renames --name-only "$BASE_SHA" "$HEAD_SHA" | grep '^plugins/[^/]\+/' || true)
+# A push's before SHA is all zeros for a new branch and missing after a force push.
+if ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+  BASE_SHA="$HEAD_SHA~1"
 fi
+
+# Get changed files in plugins subdirectories
+CHANGED_FILES=$(git diff --no-renames --name-only "$BASE_SHA" "$HEAD_SHA" | grep '^plugins/[^/]\+/' || true)
 
 if [ -z "$CHANGED_FILES" ]; then
   echo "No plugin files changed"

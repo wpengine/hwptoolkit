@@ -50,7 +50,9 @@ jobs:
         id: plugin
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            bash .github/scripts/get_plugin_slug.sh main
+            bash .github/scripts/get_plugin_slug.sh \
+              ${{ github.event.before }} \
+              ${{ github.sha }}
           else
             bash .github/scripts/get_plugin_slug.sh \
               ${{ github.event.pull_request.base.sha }} \
