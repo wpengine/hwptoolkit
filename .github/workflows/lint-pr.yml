@@ -7,6 +7,7 @@ on:
       - opened
       - edited
       - synchronize
+      - reopened
 
 permissions:
   contents: read
@@ -15,6 +16,7 @@ jobs:
   main:
     name: Validate Pull Request Title
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       pull-requests: read
     steps:
