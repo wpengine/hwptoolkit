@@ -71,25 +71,17 @@ class Autoloader {
 			error_log( esc_html( $error_message ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- This is a development notice.
 		}
 
-		$hooks = [
-			'admin_notices',
-			'network_admin_notices',
-		];
+		$notice = static function () use ( $error_message ): void {
+			?>
+			<div class="error notice">
+				<p>
+					<?php echo esc_html( $error_message ); ?>
+				</p>
+			</div>
+			<?php
+		};
 
-		foreach ( $hooks as $hook ) {
-			/** @psalm-suppress HookNotFound */
-			add_action(
-				$hook,
-				static function () use ( $error_message ): void {
-					?>
-					<div class="error notice">
-						<p>
-							<?php echo esc_html( $error_message ); ?>
-						</p>
-					</div>
-					<?php
-				}
-			);
-		}
+		add_action( 'admin_notices', $notice, 10, 0 );
+		add_action( 'network_admin_notices', $notice, 10, 0 );
 	}
 }

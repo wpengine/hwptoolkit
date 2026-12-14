@@ -430,7 +430,9 @@ class PluginUpdaterTest extends WPTestCase {
 
 		$this->assertSame( 'WPGraphQL Logging', $info->name );
 		$this->assertSame( '', $info->requires );
-		$this->assertSame( '<p>Description</p>alert(1)', $info->sections['description'] );
+		// WordPress 7.2 drops the script's text along with its tags; 7.1 keeps the text.
+		$this->assertStringStartsWith( '<p>Description</p>', $info->sections['description'] );
+		$this->assertStringNotContainsString( '<script', $info->sections['description'] );
 		$this->assertSame( '', $info->sections['changelog'] );
 	}
 
