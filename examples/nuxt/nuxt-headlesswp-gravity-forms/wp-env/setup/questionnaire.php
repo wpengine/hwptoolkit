@@ -42,11 +42,11 @@ $form = array(
 			'isRequired' => true,
 			'nameFormat' => 'advanced',
 			'inputs'     => array(
-				array( 'id' => '1.2', 'label' => 'Prefix', 'isHidden' => true ),
+				array( 'id' => '1.2', 'label' => 'Prefix' ),
 				array( 'id' => '1.3', 'label' => 'First' ),
 				array( 'id' => '1.4', 'label' => 'Middle', 'isHidden' => true ),
 				array( 'id' => '1.6', 'label' => 'Last' ),
-				array( 'id' => '1.8', 'label' => 'Suffix', 'isHidden' => true ),
+				array( 'id' => '1.8', 'label' => 'Suffix' ),
 			),
 		),
 		array(
