@@ -16,9 +16,10 @@
   "mappings": {
     "db": "./wp-env/db",
     "wp-content/uploads": "./wp-env/uploads",
-    ".htaccess": "./wp-env/setup/.htaccess"
+    ".htaccess": "./wp-env/setup/.htaccess",
+    "setup": "./wp-env/setup"
   },
   "lifecycleScripts": {
-    "afterStart": "wp-env run cli -- wp rewrite structure '/%postname%/' && wp-env run cli -- wp rewrite flush"
+    "afterStart": "wp-env run cli -- wp rewrite structure '/%postname%/' && wp-env run cli -- wp rewrite flush && wp-env run cli -- wp eval-file /var/www/html/setup/questionnaire.php"
   }
 }

@@ -11,7 +11,7 @@ This example shows you how to wire up a full headless WordPress backend—comple
 
 - **Headless WordPress with Gravity Forms**
 
-  - Stand up WP + WPGraphQL + Gravity Forms (and your Questionnaire JSON) in one command.
+  - Stand up WP + WPGraphQL + Gravity Forms, with the Questionnaire form created for you, in one command.
 
 - **Dynamic form rendering**
 
@@ -22,7 +22,7 @@ This example shows you how to wire up a full headless WordPress backend—comple
   - Fetch your form schema with `useGravityForm` and render all fields via a dynamic `<component :is="resolveFieldComponent(field)" … />` pattern.
 
 - **Out-of-the-box data**
-  - Includes a SQL dump of WP + Gravity Forms data so you can dive right in.
+  - `wp-env/setup/questionnaire.php` creates the Questionnaire form (ID 1) when WordPress starts, so you can dive right in.
 
 ## Project Structure
 
@@ -34,10 +34,9 @@ example-app/
 ├── pages/ # Nuxt page (index.vue) that renders the form
 └── nuxt.config.ts # Nuxt application config
 wp-env/
-│ ├── db/
-│ │ └── database.sql # WordPress + Gravity Forms schema & data
 │ └── setup/
-│   └── .htaccess # CORS + pretty-permalinks for wp-env
+│   ├── .htaccess # CORS + pretty-permalinks for wp-env
+│   └── questionnaire.php # Creates the Questionnaire form on start
 ├── .wp-env.json # @wordpress/env configuration
 └── package.json # wp-env + Nuxt dev scripts
 
@@ -73,11 +72,8 @@ echo "NUXT_PUBLIC_WORDPRESS_URL=http://localhost:8888" > example-app/.env
 2. Or run steps separately:
 
    ```bash
-   # Start WP
+   # Start WP (also creates the Questionnaire form)
    npm run wp:start
-
-   # Import DB
-   npm run db:import
 
    # Start Nuxt dev server
    npm run app:dev
