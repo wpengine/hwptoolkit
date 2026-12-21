@@ -1,5 +1,12 @@
 # WPGraphQL Logging
 
+## [1.1.2](https://github.com/wpengine/hwptoolkit/compare/@wpengine/wpgraphql-logging-wordpress-plugin-1.1.1...@wpengine/wpgraphql-logging-wordpress-plugin-1.1.2) (2026-12-21)
+
+
+### Dependencies
+
+* bump monolog/monolog in /plugins/wpgraphql-logging ([ed25046](https://github.com/wpengine/hwptoolkit/commit/ed25046a1151cc9a103fc0446a62a947f202abb9))
+
 ## [1.1.1](https://github.com/wpengine/hwptoolkit/compare/@wpengine/wpgraphql-logging-wordpress-plugin-1.1.0...@wpengine/wpgraphql-logging-wordpress-plugin-1.1.1) (2026-12-14)
 
 
