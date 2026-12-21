@@ -23,7 +23,7 @@
   "description": "",
   "devDependencies": {
     "@playwright/test": "^1.66.1",
-    "@wordpress/e2e-test-utils-playwright": "^3.4.0",
+    "@wordpress/e2e-test-utils-playwright": "^3.5.1",
     "@wordpress/env": "^12.3.0",
     "js-yaml": "^4.3.3",
     "remark-gfm": "^4.0.1",
