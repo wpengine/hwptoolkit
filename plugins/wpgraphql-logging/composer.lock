@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e56d7a1dd8cec29df6defbb8c0849284",
+    "content-hash": "9d1d608c376c11f4107227ed9c846a30",
     "packages": [
         {
             "name": "league/csv",
@@ -1127,16 +1127,16 @@
         },
         {
             "name": "axepress/wp-graphql-stubs",
-            "version": "v2.31.0",
+            "version": "v2.32.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/AxeWP/wp-graphql-stubs.git",
-                "reference": "9d4da7a9170b40247adb01241da0275c391f1dde"
+                "reference": "9ed81fb3f5db9bbc0af049a745fb6e231885f86b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/AxeWP/wp-graphql-stubs/zipball/9d4da7a9170b40247adb01241da0275c391f1dde",
-                "reference": "9d4da7a9170b40247adb01241da0275c391f1dde",
+                "url": "https://api.github.com/repos/AxeWP/wp-graphql-stubs/zipball/9ed81fb3f5db9bbc0af049a745fb6e231885f86b",
+                "reference": "9ed81fb3f5db9bbc0af049a745fb6e231885f86b",
                 "shasum": ""
             },
             "require": {
@@ -1168,7 +1168,7 @@
             ],
             "support": {
                 "issues": "https://github.com/AxeWP/wp-graphql-stubs/issues",
-                "source": "https://github.com/AxeWP/wp-graphql-stubs/tree/v2.31.0"
+                "source": "https://github.com/AxeWP/wp-graphql-stubs/tree/v2.32.0"
             },
             "funding": [
                 {
@@ -1176,7 +1176,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-16T05:50:55+00:00"
+            "time": "2026-12-19T04:53:33+00:00"
         },
         {
             "name": "behat/gherkin",
